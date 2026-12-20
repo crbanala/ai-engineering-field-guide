@@ -12,6 +12,18 @@ function noteChanged(){let ok=persistNotes();updateReviewNav();renderBookmarkBut
 function startReader(l,focusId){
  currentLesson=l.id;readingBlocks=Array.from(document.querySelectorAll("[data-reading]"));pendingSelection=[];
  readingBlocks.forEach(el=>el.dataset.original=el.textContent);
+ // A revised paragraph may move a passage. Re-anchor exact, unique excerpts;
+ // otherwise retain the original excerpt in the notebook without guessing.
+ let moved=false;
+ for(const h of highlights.filter(h=>h.lesson===currentLesson)){
+   const el=readingBlocks.find(b=>b.dataset.reading===h.block);
+   if(!el||!h.text)continue;
+   const full=el.dataset.original;
+   if(full.slice(h.start,h.end)===h.text)continue;
+   const at=full.indexOf(h.text);
+   if(at>=0&&at===full.lastIndexOf(h.text)){h.start=at;h.end=at+h.text.length;moved=true}
+ }
+ if(moved)persistNotes();
  applyHighlights();renderBookmarkButton();
  $("bookmark").onclick=()=>{if(bookmarks.has(l.id))bookmarks.delete(l.id);else bookmarks.add(l.id);const ok=noteChanged();announceReader(ok?(bookmarks.has(l.id)?"Lesson bookmarked.":"Bookmark removed."):"Browser storage is unavailable; changes may not persist.")};
  $("saveHighlight").addEventListener("pointerdown",e=>e.preventDefault());

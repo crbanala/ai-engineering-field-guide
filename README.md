@@ -1,11 +1,13 @@
 # AI Engineering Field Guide
 
-An original, beginner-friendly learning curriculum for experienced software developers. Its broad coverage is aligned with the 10 chapters of Chip Huyen's *AI Engineering: Building Applications with Foundation Models* (O'Reilly, 2024), with additional practical and interview preparation. It is an independent learning companion and does not reproduce the book.
+Original, story-led learning curriculum for software engineers. Broad subject coverage follows the ten chapters of Chip Huyen's *AI Engineering: Building Applications with Foundation Models*, plus original practical extensions and career preparation. Independent companion, not a reproduction.
 
-- 50 lessons across 10 chapters and a career track
-- Chapter mental maps, analogies, diagrams, interactive labs, quizzes and build challenges
-- Static HTML/CSS/JavaScript, no build step or dependencies
+- 59 lessons, 10 core chapters and a career track.
+- Follow Maya's fictional project and explore the technical concepts, mental maps, interactive diagrams, quizzes and build challenges.
+- Expanded agent engineering: tool loop, graph orchestration, durable execution, multi-agent patterns, agent evaluation, coding agents, memory and MCP.
+- Study notebook: bookmark lessons, select passages to highlight, revisit saved excerpts, or export a Markdown copy. Progress and notes stay in this browser's local storage; no cross-device sync.
+- Static HTML/CSS/JavaScript; no dependencies or build step.
 
-Published by GitHub Pages from the main branch root. Update lessons.js or curriculum.js and commit to main to publish changes. Progress is stored locally in each browser.
+GitHub Pages serves the main branch root. Update lessons.js, curriculum.js, stories.js or advanced.js and commit to main to publish. Preserve lesson IDs and paragraph keys to keep study annotations valid.
 
-Publisher outline: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
+Publisher: https://www.oreilly.com/library/view/ai-engineering/9781098166298/
